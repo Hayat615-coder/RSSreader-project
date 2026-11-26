@@ -18,6 +18,15 @@
   --color-warning: var(--color-warning);
   --color-error: var(--color-error);
   --color-unread: var(--color-unread-indicator);
+  --color-on-accent: var(--color-text-on-accent);
+  --color-category-frontend: var(--color-category-frontend);
+  --color-category-frontend-subtle: var(--color-category-frontend-subtle);
+  --color-category-design: var(--color-category-design);
+  --color-category-design-subtle: var(--color-category-design-subtle);
+  --color-category-backend: var(--color-category-backend);
+  --color-category-backend-subtle: var(--color-category-backend-subtle);
+  --color-category-ai: var(--color-category-ai);
+  --color-category-ai-subtle: var(--color-category-ai-subtle);
 
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);

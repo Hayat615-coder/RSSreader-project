@@ -35,7 +35,7 @@ const RSS = () => {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-white">
+    <main className="flex min-h-screen flex-col bg-(--color-bg-primary)">
       <RSSHeader
         activeSection={section}
         onSectionChange={setSection}

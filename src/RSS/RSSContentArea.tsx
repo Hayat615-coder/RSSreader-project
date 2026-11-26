@@ -19,7 +19,7 @@ const articles = [
     description:
       "Color can make interfaces clearer, but it should never carry meaning alone. Explore practical ways to build accessible systems with contrast, shape, and thoughtful labels.",
     tag: "Design",
-    tagStyle: "bg-pink-100 text-pink-700",
+    tagStyle: "bg-category-design-subtle text-category-design",
     color: "#dc3d32",
   },
   {
@@ -30,7 +30,7 @@ const articles = [
     description:
       "A look at the caching strategies that help teams reduce response times and serve content reliably to users around the world.",
     tag: "Backend & DevOps",
-    tagStyle: "bg-amber-100 text-amber-800",
+    tagStyle: "bg-category-backend-subtle text-category-backend",
     color: "#f48120",
   },
   {
@@ -41,7 +41,7 @@ const articles = [
     description:
       "After months of experiments, a practical look at the product decisions, evaluation habits, and data workflows that make AI features genuinely useful.",
     tag: "AI & ML",
-    tagStyle: "bg-violet-100 text-violet-700",
+    tagStyle: "bg-category-ai-subtle text-category-ai",
     color: "#171717",
   },
   {
@@ -52,7 +52,7 @@ const articles = [
     description:
       "Container queries have changed how reusable components can respond to their surroundings. Here's a clear way to reason about the feature and where it shines.",
     tag: "Frontend",
-    tagStyle: "bg-blue-100 text-blue-700",
+    tagStyle: "bg-category-frontend-subtle text-category-frontend",
     color: "#4f46e5",
   },
   {
@@ -63,7 +63,7 @@ const articles = [
     description:
       "Modern design variables can do more than keep colors consistent. See how teams use conditional values and shared foundations to build flexible systems.",
     tag: "Design",
-    tagStyle: "bg-pink-100 text-pink-700",
+    tagStyle: "bg-category-design-subtle text-category-design",
     color: "#171717",
   },
 ];
@@ -125,19 +125,19 @@ const RSSContentArea = ({
   const markAllRead = () => setUnreadArticles(new Set());
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col bg-white">
-      <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-(--color-border) px-5 py-2">
+    <section className="flex min-w-0 flex-1 flex-col bg-surface">
+      <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-2">
         <div className="flex items-baseline gap-3">
-          <h1 className="text-base font-semibold text-(--color-text-primary)">
+          <h1 className="text-base font-semibold text-text-primary">
             {title}
           </h1>
-          <span className="text-xs text-(--color-text-tertiary)">
+          <span className="text-xs text-text-tertiary">
             {unreadCount} unread
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           <div
-            className="mr-1 flex overflow-hidden rounded-md border border-(--color-border)"
+            className="mr-1 flex overflow-hidden rounded-md border border-border"
             aria-label="Article layout"
           >
             <button
@@ -147,8 +147,8 @@ const RSSContentArea = ({
               onClick={() => setViewMode("list")}
               className={`flex h-7 w-8 items-center justify-center ${
                 viewMode === "list"
-                  ? "bg-(--color-bg-tertiary) text-(--color-text-secondary)"
-                  : "text-(--color-text-tertiary) hover:bg-(--color-bg-secondary)"
+                  ? "bg-bg-tertiary text-text-secondary"
+                  : "text-text-tertiary hover:bg-bg-secondary"
               }`}
             >
               <List size={15} />
@@ -158,10 +158,10 @@ const RSSContentArea = ({
               aria-label="Grid view"
               aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
-              className={`flex h-7 w-8 items-center justify-center border-l border-(--color-border) ${
+              className={`flex h-7 w-8 items-center justify-center border-l border-border ${
                 viewMode === "grid"
-                  ? "bg-(--color-bg-tertiary) text-(--color-text-secondary)"
-                  : "text-(--color-text-tertiary) hover:bg-(--color-bg-secondary)"
+                  ? "bg-bg-tertiary text-text-secondary"
+                  : "text-text-tertiary hover:bg-bg-secondary"
               }`}
             >
               <Grid2X2 size={14} />
@@ -171,10 +171,10 @@ const RSSContentArea = ({
               aria-label="Compact view"
               aria-pressed={viewMode === "compact"}
               onClick={() => setViewMode("compact")}
-              className={`flex h-7 w-8 items-center justify-center border-l border-(--color-border) ${
+              className={`flex h-7 w-8 items-center justify-center border-l border-border ${
                 viewMode === "compact"
-                  ? "bg-(--color-bg-tertiary) text-(--color-text-secondary)"
-                  : "text-(--color-text-tertiary) hover:bg-(--color-bg-secondary)"
+                  ? "bg-bg-tertiary text-text-secondary"
+                  : "text-text-tertiary hover:bg-bg-secondary"
               }`}
             >
               <Rows3 size={14} />
@@ -183,7 +183,7 @@ const RSSContentArea = ({
           <button
             type="button"
             onClick={() => setShowNewestFirst((newestFirst) => !newestFirst)}
-            className="rounded-md border border-(--color-border) px-2.5 py-1.5 text-xs font-medium text-(--color-text-secondary) hover:bg-(--color-bg-secondary)"
+            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-text-secondary hover:bg-bg-secondary"
           >
             {showNewestFirst ? "Newest" : "Oldest"}
           </button>
@@ -195,7 +195,7 @@ const RSSContentArea = ({
                 ? `Last checked ${lastRefreshed.toLocaleTimeString()}`
                 : "Check sample feed"
             }
-            className="flex items-center gap-1.5 rounded-md border border-(--color-border) px-2.5 py-1.5 text-xs font-medium text-(--color-text-secondary) hover:bg-(--color-bg-secondary)"
+            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-text-secondary hover:bg-bg-secondary"
           >
             <RefreshCw size={13} />
             {lastRefreshed ? "Updated" : "Refresh"}
@@ -204,14 +204,14 @@ const RSSContentArea = ({
             type="button"
             onClick={markAllRead}
             disabled={unreadArticles.size === 0}
-            className="rounded-md border border-(--color-border) px-2.5 py-1.5 text-xs font-medium text-(--color-text-secondary) hover:bg-(--color-bg-secondary) disabled:cursor-default disabled:opacity-50"
+            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-text-secondary hover:bg-bg-secondary disabled:cursor-default disabled:opacity-50"
           >
             Mark all read
           </button>
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-1.5 border-b border-blue-100 bg-blue-50 py-2.5 text-xs font-medium text-blue-600">
+      <div className="flex items-center justify-center gap-1.5 border-b border-accent-subtle bg-accent-subtle py-2.5 text-xs font-medium text-accent">
         <span aria-hidden="true">↑</span>
         {lastRefreshed
           ? "Sample feeds checked just now"
@@ -219,7 +219,7 @@ const RSSContentArea = ({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="px-5 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-(--color-text-tertiary)">
+        <div className="px-5 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">
           Today
         </div>
         {filteredArticles.length ? (
@@ -236,17 +236,17 @@ const RSSContentArea = ({
               return (
                 <article
                   key={article.title}
-                  className={`relative border-b border-(--color-border-subtle) ${
+                  className={`relative border-b border-border-subtle ${
                     compact ? "py-2 pl-11 pr-4" : "py-3 pl-11 pr-4 sm:pr-6"
                   } ${viewMode === "grid" ? "border-r px-5 pl-11" : ""}`}
                 >
                   {isUnread ? (
-                    <span className="absolute left-6 top-[1.05rem] h-1.5 w-1.5 rounded-full bg-(--color-unread)" />
+                    <span className="absolute left-6 top-[1.05rem] h-1.5 w-1.5 rounded-full bg-unread" />
                   ) : null}
                   <div className="mb-1 flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-2 text-xs text-(--color-text-tertiary)">
+                    <div className="flex min-w-0 items-center gap-2 text-xs text-text-tertiary">
                       <span
-                        className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] text-[9px] font-bold text-white"
+                        className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] text-[9px] font-bold text-on-accent"
                         style={{ backgroundColor: article.color }}
                       >
                         {article.source.charAt(0)}
@@ -265,7 +265,7 @@ const RSSContentArea = ({
                         }
                         title={isUnread ? "Mark as read" : "Mark as unread"}
                         onClick={() => toggleUnread(index)}
-                        className={`rounded p-1 hover:bg-(--color-bg-secondary) ${isUnread ? "text-(--color-accent)" : "text-(--color-text-tertiary)"}`}
+                        className={`rounded p-1 hover:bg-bg-secondary ${isUnread ? "text-accent" : "text-text-tertiary"}`}
                       >
                         <Check size={14} />
                       </button>
@@ -277,7 +277,7 @@ const RSSContentArea = ({
                         aria-pressed={isSaved}
                         title={isSaved ? "Remove from saved" : "Save article"}
                         onClick={() => onToggleSaved(index)}
-                        className={`rounded p-1 hover:bg-(--color-bg-secondary) ${isSaved ? "text-(--color-accent)" : "text-(--color-text-tertiary)"}`}
+                        className={`rounded p-1 hover:bg-bg-secondary ${isSaved ? "text-accent" : "text-text-tertiary"}`}
                       >
                         <Bookmark
                           size={14}
@@ -286,11 +286,11 @@ const RSSContentArea = ({
                       </button>
                     </div>
                   </div>
-                  <h2 className="mb-1 text-sm font-semibold leading-5 text-(--color-text-primary)">
+                  <h2 className="mb-1 text-sm font-semibold leading-5 text-text-primary">
                     {article.title}
                   </h2>
                   {!compact ? (
-                    <p className="mb-2 max-w-5xl text-sm leading-5 text-(--color-text-secondary)">
+                    <p className="mb-2 max-w-5xl text-sm leading-5 text-text-secondary">
                       {article.description}
                     </p>
                   ) : null}
@@ -304,7 +304,7 @@ const RSSContentArea = ({
             })}
           </div>
         ) : (
-          <p className="px-5 py-8 text-sm text-(--color-text-tertiary)">
+          <p className="px-5 py-8 text-sm text-text-tertiary">
             {normalizedSearch
               ? `No articles match “${search}”.`
               : selection.kind === "saved"
